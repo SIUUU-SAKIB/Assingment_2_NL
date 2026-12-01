@@ -13,5 +13,10 @@ const getEnv = (key: string, defaultValue?: string) => {
 
 export const envVars = {
     PORT : getEnv("PORT"),
-    DATABASE_URL:getEnv('DATABASE_URL')
+    DATABASE_URL:getEnv('DATABASE_URL'),
+    ACCESS_TOKEN_SECRET:getEnv(`ACCESS_TOKEN_SECRET`),
+    ACCESS_EXPIRES:getEnv(`ACCESS_EXPIRES`),
+    REFRESH_EXPIRES:getEnv(`REFRESH_EXPIRES`),
+    REFRESH_TOKEN_SECRET:getEnv(`REFRESH_TOKEN_SECRET`),
+    NODE_ENV:getEnv(`NODE_ENV`)
 }

@@ -19,16 +19,23 @@
   "description": "",
   "dependencies": {
     "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "http-status-codes": "^2.3.0",
+    "json": "^11.0.0",
+    "jsonwebtoken": "^9.0.3",
     "neon": "^9.10.0",
     "pg": "^8.23.1",
-    "tsx": "^4.23.15"
+    "token": "^0.1.0",
+    "tsx": "^4.23.15",
+    "web": "^0.0.2"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
+    "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/pg": "^8.23.1"
   }
 }

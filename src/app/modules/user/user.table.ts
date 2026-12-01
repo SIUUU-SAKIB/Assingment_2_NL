@@ -7,7 +7,8 @@ export const userDB = async() => {
     name VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL,
     password VARCHAR(255) NOT NULL,
-    role VARCHAR(255) DEFAULT 'attendee',
+    isActive BOOLEAN DEFAULT true,
+    role VARCHAR(255) DEFAULT 'ATTENDEE',
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW()
 );
