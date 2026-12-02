@@ -3,6 +3,10 @@ import { authentication } from "../../middleware/authentication";
 import { IUserRole } from "../user/user.interface";
 import { EventController } from "./events.controller";
 
-const router = Router();
-router.post(`/`, authentication(IUserRole.ORGANIZER), EventController.createEvent)
+const router = Router()
+
+router.post(`/`, authentication(IUserRole.ORGANIZER), EventController.createEvent);
+router.get(`/:id`, EventController.getEventById);
+router.patch(`/:id`,authentication(IUserRole.ORGANIZER), EventController.updateEvent)
+
 export const eventRoutes = router;

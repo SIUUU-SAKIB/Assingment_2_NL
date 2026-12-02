@@ -7,5 +7,6 @@ const router = Router()
 router.post(`/create`,
 UserController.createUser)
 router.get(`/all-users`,
- authentication(IUserRole.ORGANIZER), UserController.getAllUsers  )
+ authentication(IUserRole.ORGANIZER), UserController.getAllUsers)
+ 
 export const userRoutes = router

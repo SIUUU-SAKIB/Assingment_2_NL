@@ -8,7 +8,7 @@ import { StatusCodes } from "http-status-codes";
 
 export const authentication = (...roles: string[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {
-console.log(roles)
+
     try {
       const token =
         req.cookies.accessToken ||

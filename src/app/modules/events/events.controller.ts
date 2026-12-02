@@ -15,6 +15,27 @@ const createEvent = catchAsync(async(req:Request, res:Response) => {
 
 })
 
+const getEventById = catchAsync(async(req:Request, res:Response) => {
+    const result = await EventService.getSingleEvent(req.params.id as string);
+    sendResponse(res, {
+        success:true,
+        statusCode:StatusCodes.OK,
+        message:"Event retrived successfully ✅",
+        data:result
+    })
+
+})
+
+const updateEvent = catchAsync(async(req:Request, res:Response) => {
+    const result = await EventService.updateEvent(req.params.id as string, req.body, req.user?.id);
+    sendResponse(res, {
+        success:true,
+        statusCode:StatusCodes.OK,
+        message:"Event updated successfully ✅",
+        data:result
+    })
+
+})
 export const EventController = {
-    createEvent
+    createEvent, getEventById, updateEvent
 }
