@@ -3,7 +3,11 @@ import { envVars } from "../config/genEnv";
 import { StringValue } from "ms";
 
 const generateToken = (
-  payload: { id: string; email: string },
+  payload: {
+    id: string;
+    email: string;
+    role: string;
+  },
   type: "access" | "refresh"
 ) => {
   const secret =
@@ -16,9 +20,7 @@ const generateToken = (
       ? (envVars.ACCESS_EXPIRES as StringValue)
       : (envVars.REFRESH_EXPIRES as StringValue);
 
-  const options: SignOptions = {
-    expiresIn,
-  };
+  const options: SignOptions = { expiresIn };
 
   return jwt.sign(payload, secret, options);
 };

@@ -33,8 +33,10 @@ const result =  await pool.query(`
     SELECT * FROM users
     `)
     
-console.log(result)
-return result.rows
+return {
+  total:result.rowCount,
+  data:result.rows
+}
 }
 export const UserService = {
      createUser, getAllUsers

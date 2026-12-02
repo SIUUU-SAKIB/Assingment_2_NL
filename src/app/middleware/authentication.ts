@@ -25,7 +25,6 @@ console.log(roles)
         token,
         envVars.ACCESS_TOKEN_SECRET
       ) as JwtPayload;
-
       const user = await pool.query(
         `SELECT id, email, role FROM users WHERE id = $1`,
         [verifiedToken.id]
@@ -50,7 +49,6 @@ console.log(roles)
         email: user.rows[0].email,
         role: user.rows[0].role
       };
-
       next();
 
     } catch (error) {

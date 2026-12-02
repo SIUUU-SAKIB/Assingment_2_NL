@@ -20,7 +20,11 @@ const getAllUsers = catchAsync(async(req:Request, res:Response) => {
         success:true,
         statusCode:StatusCodes.OK,
         message:"All users fetched",
-        data:result
+        data:result.data,
+        meta:{
+            total:result.total ?? 0,
+            
+        }
     })
 })
 
