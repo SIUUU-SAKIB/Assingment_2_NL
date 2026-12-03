@@ -119,11 +119,8 @@ console.log(eventResult.rows)
     return result.rows[0];
 
   } catch (error) {
-    await client.query("ROLLBACK");
     throw error;
-  } finally {
-    client.release();
-  }
+  } 
 };
 
 export const EventService = {
