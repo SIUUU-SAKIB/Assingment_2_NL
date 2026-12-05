@@ -9,4 +9,5 @@ router.post(`/`, authentication(IUserRole.ORGANIZER), EventController.createEven
 router.get(`/:id`, EventController.getEventById);
 router.patch(`/:id`,authentication(IUserRole.ORGANIZER), EventController.updateEvent)
 router.delete(`/:id`,authentication(IUserRole.ORGANIZER), EventController.deleteEvent)
+router.get(`/`,authentication(IUserRole.ATTENDEE, IUserRole.ORGANIZER),EventController.getAllEvent)
 export const eventRoutes = router;

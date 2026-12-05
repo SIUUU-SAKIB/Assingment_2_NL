@@ -16,7 +16,7 @@ const createEvent = catchAsync(async(req:Request, res:Response) => {
 })
 
 const getEventById = catchAsync(async(req:Request, res:Response) => {
-    const result = await EventService.getSingleEvent(req.params.id as string);
+    const result = await EventService.getSingleEvent(req.params.id as string, req.user?.id);
     sendResponse(res, {
         success:true,
         statusCode:StatusCodes.OK,
@@ -44,8 +44,19 @@ const deleteEvent = catchAsync(async(req:Request, res:Response) => {
         message:"Event deleted successfully ✅",
         data:null
     })
+})
 
+const getAllEvent = catchAsync(async(req:Request, res:Response) => {
+    const {search} = req.query;
+    const result = await EventService.getAllEvent(search as string | undefined)
+    console.log(result)
+    sendResponse(res, {
+        success:true,
+        statusCode:StatusCodes.OK,
+        message:"Events retrived successfully ✅",
+        data:result
+    })
 })
 export const EventController = {
-    createEvent, getEventById, updateEvent, deleteEvent
+    createEvent, getEventById, updateEvent, deleteEvent, getAllEvent
 }

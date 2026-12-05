@@ -35,10 +35,10 @@ const createEvent = async (
   return result.rows[0];
 };
 
-const getSingleEvent = async(event_id:string) => {
+const getSingleEvent = async(event_id:string, organizer_id:string) => {
     const event = await pool.query(`
-        SELECT * FROM events WHERE id=$1
-        `,[event_id]);
+        SELECT * FROM events WHERE id=$1 organizer_id=$2
+        `,[event_id, organizer_id]);
         if(event.rowCount === 0) {
             throw new AppError(StatusCodes.NOT_FOUND, "Envent not found")
         };
@@ -162,6 +162,21 @@ const deleteEvent = async (id: string, organizer_id: string) => {
     client.release();
   }
 };
+
+const getAllEvent = async(search?:string) => {
+  console.log(search)
+  if (!search) {
+    const result = await pool.query(`SELECT * FROM events ORDER BY created_at DESC`);
+    return result.rows;
+  }
+const result = await pool.query(
+    `SELECT * FROM events
+     WHERE title ILIKE $1 OR description ILIKE $1
+     ORDER BY created_at DESC`,
+    [`%${search}%`]
+  );
+  return result.rows;
+}
 export const EventService = {
-    createEvent, getSingleEvent, updateEvent, deleteEvent
+    createEvent, getSingleEvent, updateEvent, deleteEvent, getAllEvent
 }

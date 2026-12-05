@@ -21,17 +21,15 @@ const createUser = catchAsync(async(req:Request, res:Response) => {
         })
 })
 const login = catchAsync(async(req:Request, res:Response) => {
-    const result = await authService.login(req.body)
- setAuthCookie(res, result.accessToken, result.refreshToken)
+    const {refreshToken, accessToken, ...rest} = await authService.login(req.body)
+ setAuthCookie(res, accessToken, refreshToken)
     sendResponse(res, {
         success:true,
         statusCode:StatusCodes.OK,
         message:"User logged in successfully",
-        data:result
+        data:{token:accessToken, user:rest}
 })
-console.log(req.user)
 })
-
 
 const refreshToken = async (
   req: Request,

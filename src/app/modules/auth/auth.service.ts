@@ -18,14 +18,12 @@ const createUser = async (payload: Partial<IUser>) => {
     );
   }
   const passHash = await bcrypt.hash(password as string, 10);
-
   const user = await pool.query(
     `INSERT INTO users (name, email, password, role)
      VALUES ($1, $2, $3, COALESCE($4, 'ATTENDEE'))
      RETURNING id, name, email, role, created_at, updated_at`,
     [name, email, passHash, role]
   );
-console.log(user)
   return user.rows[0];
 };
 const login = async (payload: {
@@ -53,8 +51,9 @@ const jwt_payload = {
     email:user.email,
     role:user.role
 }
-        const {password, ...rest} = user;   
-        return {accessToken:generateToken(jwt_payload, 'access'), refreshToken:generateToken(jwt_payload, 'refresh'), rest}
+        const {id, email, name, role} = user;   
+        
+        return {accessToken:generateToken(jwt_payload, 'access'), refreshToken:generateToken(jwt_payload, 'refresh'), id, email, name, role }
 }
 
 export const authService = {

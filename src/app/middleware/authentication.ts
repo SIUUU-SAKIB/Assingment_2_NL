@@ -5,14 +5,25 @@ import { envVars } from "../config/genEnv";
 import { pool } from "../config/database";
 import AppError from "../utilities/createError";
 import { StatusCodes } from "http-status-codes";
+const extractToken = (req: Request): string | undefined => {
+  const header = req.headers.authorization;
 
+  if (header) {
+    const parts = header.trim().split(" ");
+    return parts.length === 2 && parts[0].toLowerCase() === "bearer"
+      ? parts[1]
+      : parts.length === 1
+      ? parts[0]
+      : undefined;
+  }
+
+  return req.cookies?.accessToken;
+};
 export const authentication = (...roles: string[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {
 
     try {
-      const token =
-        req.cookies.accessToken ||
-        req.headers.authorization?.split(" ")[1]
+      const token =extractToken(req)
 
       if (!token) {
         throw new AppError(
