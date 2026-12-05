@@ -37,7 +37,7 @@ const createEvent = async (
 
 const getSingleEvent = async(event_id:string, organizer_id:string) => {
     const event = await pool.query(`
-        SELECT * FROM events WHERE id=$1 organizer_id=$2
+        SELECT * FROM events WHERE id=$1, organizer_id=$2
         `,[event_id, organizer_id]);
         if(event.rowCount === 0) {
             throw new AppError(StatusCodes.NOT_FOUND, "Envent not found")
