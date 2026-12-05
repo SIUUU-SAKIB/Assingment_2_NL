@@ -35,10 +35,10 @@ const createEvent = async (
   return result.rows[0];
 };
 
-const getSingleEvent = async (event_id: string, organizer_id: string) => {
+const getSingleEvent = async (event_id: string) => {
   const event = await pool.query(
-    `SELECT * FROM events WHERE id = $1 AND organizer_id = $2`,
-    [event_id, organizer_id]
+    `SELECT * FROM events WHERE id = $1`,
+    [event_id]
   );
 
   if (event.rowCount === 0) {

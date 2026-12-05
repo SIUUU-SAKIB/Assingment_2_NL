@@ -16,7 +16,7 @@ const createEvent = catchAsync(async(req:Request, res:Response) => {
 })
 
 const getEventById = catchAsync(async(req:Request, res:Response) => {
-    const result = await EventService.getSingleEvent(req.params.id as string, req.user?.id);
+    const result = await EventService.getSingleEvent(req.params.id as string);
     sendResponse(res, {
         success:true,
         statusCode:StatusCodes.OK,
