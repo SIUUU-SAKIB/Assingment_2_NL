@@ -35,16 +35,18 @@ const createEvent = async (
   return result.rows[0];
 };
 
-const getSingleEvent = async(event_id:string, organizer_id:string) => {
-    const event = await pool.query(`
-        SELECT * FROM events WHERE id=$1, organizer_id=$2
-        `,[event_id, organizer_id]);
-        if(event.rowCount === 0) {
-            throw new AppError(StatusCodes.NOT_FOUND, "Envent not found")
-        };
-        return event.rows[0]
-} 
+const getSingleEvent = async (event_id: string, organizer_id: string) => {
+  const event = await pool.query(
+    `SELECT * FROM events WHERE id = $1 AND organizer_id = $2`,
+    [event_id, organizer_id]
+  );
 
+  if (event.rowCount === 0) {
+    throw new AppError(StatusCodes.NOT_FOUND, "Event not found");
+  }
+
+  return event.rows[0];
+};
 const updateEvent = async (
   id: string,
   payload: Partial<ICreateEvent>,
