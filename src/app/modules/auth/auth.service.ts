@@ -3,6 +3,31 @@ import { pool } from "../../config/database"
 import AppError from "../../utilities/createError"
 import bcrypt from "bcrypt"
 import generateToken from "../../utilities/token"
+import { IUser } from "../user/user.interface"
+
+const createUser = async (payload: Partial<IUser>) => {
+  const { name, email, password, role } = payload;
+  const isUserExist = await pool.query(
+    `SELECT * FROM users WHERE email = $1`,
+    [email]
+  );
+  if (isUserExist.rowCount !== 0) {
+    throw new AppError(
+      StatusCodes.BAD_REQUEST,
+      "User already exists with this email"
+    );
+  }
+  const passHash = await bcrypt.hash(password as string, 10);
+
+  const user = await pool.query(
+    `INSERT INTO users (name, email, password, role)
+     VALUES ($1, $2, $3, COALESCE($4, 'ATTENDEE'))
+     RETURNING id, name, email, role, created_at, updated_at`,
+    [name, email, passHash, role]
+  );
+console.log(user)
+  return user.rows[0];
+};
 const login = async (payload: {
     email: string,
     password: string
@@ -33,5 +58,5 @@ const jwt_payload = {
 }
 
 export const authService = {
-    login
+    login, createUser
 }

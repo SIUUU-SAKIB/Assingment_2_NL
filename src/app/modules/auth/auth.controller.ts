@@ -10,7 +10,16 @@ import jwt, { JwtPayload } from "jsonwebtoken";
 import { pool } from "../../config/database";
 import generateToken from "../../utilities/token";
 
-
+const createUser = catchAsync(async(req:Request, res:Response) => {
+    const payload = req.body;
+         const result =await authService.createUser(payload);
+        sendResponse(res, {
+            statusCode:StatusCodes.OK,
+            success:true,
+            message:"User registered succssfully",
+            data:result
+        })
+})
 const login = catchAsync(async(req:Request, res:Response) => {
     const result = await authService.login(req.body)
  setAuthCookie(res, result.accessToken, result.refreshToken)
@@ -74,5 +83,6 @@ const refreshToken = async (
 
 export const authController = {
     login,
-    refreshToken
+    refreshToken,
+    createUser
 }

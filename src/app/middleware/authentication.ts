@@ -12,7 +12,7 @@ export const authentication = (...roles: string[]) => {
     try {
       const token =
         req.cookies.accessToken ||
-        req.headers.authorization?.split(" ")[1];
+        req.headers.authorization?.split(" ")[1]
 
       if (!token) {
         throw new AppError(
