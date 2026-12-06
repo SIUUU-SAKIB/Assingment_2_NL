@@ -44,7 +44,7 @@ const login = async (payload: {
         user.password)
         if(!verifyPassword) {
 
-            throw new AppError(StatusCodes.UNAUTHORIZED, 'Password does not match')
+            throw new AppError(StatusCodes.UNAUTHORIZED, 'invalid email or password')
         }
 const jwt_payload = {
     id:user.id,
