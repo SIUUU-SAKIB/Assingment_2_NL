@@ -20,7 +20,7 @@ const createUser = async (payload: Partial<IUser>) => {
   const passHash = await bcrypt.hash(password as string, 10);
   const user = await pool.query(
     `INSERT INTO users (name, email, password, role)
-     VALUES ($1, $2, $3, COALESCE($4, 'ATTENDEE'))
+     VALUES ($1, $2, $3, COALESCE($4, 'attendee'))
      RETURNING id, name, email, role, created_at, updated_at`,
     [name, email, passHash, role]
   );

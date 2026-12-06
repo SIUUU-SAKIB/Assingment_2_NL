@@ -5,6 +5,6 @@ import { IUserRole } from "./user.interface";
 
 const router = Router()
 router.get(`/all-users`,
- authentication(IUserRole.ORGANIZER), UserController.getAllUsers)
+ authentication(IUserRole.organizer), UserController.getAllUsers)
  
 export const userRoutes = router

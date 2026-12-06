@@ -1,6 +1,6 @@
 export enum IUserRole {
-   ATTENDEE = 'ATTENDEE',
-   ORGANIZER = 'ORGANIZER'
+   attendee = 'attendee',
+   organizer = 'organizer'
 }
 
 export interface IUser  {

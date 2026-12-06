@@ -5,9 +5,11 @@ import { EventController } from "./events.controller";
 
 const router = Router()
 
-router.post(`/`, authentication(IUserRole.ORGANIZER), EventController.createEvent);
+router.post(`/`, authentication(IUserRole.organizer
+), EventController.createEvent);
 router.get(`/:id`, EventController.getEventById);
-router.patch(`/:id`,authentication(IUserRole.ORGANIZER), EventController.updateEvent)
-router.delete(`/:id`,authentication(IUserRole.ORGANIZER), EventController.deleteEvent)
-router.get(`/`,authentication(IUserRole.ATTENDEE, IUserRole.ORGANIZER),EventController.getAllEvent)
+router.patch(`/:id`,authentication(IUserRole.organizer
+), EventController.updateEvent)
+router.delete(`/:id`,authentication(IUserRole.organizer), EventController.deleteEvent)
+router.get(`/`,authentication(IUserRole.attendee, IUserRole.organizer),EventController.getAllEvent)
 export const eventRoutes = router;
